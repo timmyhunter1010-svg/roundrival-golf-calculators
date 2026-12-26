@@ -1,22 +1,25 @@
 // The one place that decides where every "Get RoundRival" button goes.
-// Today: the roundrival.com landing page. Once the app is live, set APP_STORE_URL
-// (and APP_STORE_ID to turn on Safari's smart app banner). Nothing else needs to change.
+// The App Store listing (the app is live). APP_STORE_ID turns on Safari's smart app banner.
 
 export const SITE_URL = 'https://golf.roundrival.com';
 export const LANDING_URL = 'https://roundrival.com';
-export const APP_STORE_URL = '';
-export const APP_STORE_ID = '';
+export const APP_STORE_URL = 'https://apps.apple.com/us/app/roundrival-golf-scorecard/id6818576600';
+export const APP_STORE_ID = '6818576600';
 
 /** Plausible analytics domain. Leave empty to turn analytics off. */
 export const PLAUSIBLE_DOMAIN = '';
 
 export const CTA_LABEL = 'Get RoundRival';
-export const CTA_TAGLINE = 'Keep score live. Settle up in one tap.';
+export const CTA_TAGLINE = 'Free on the App Store.';
 
 /** Destination for every main button, tagged so you can see which page and spot sent the visit. */
 export function ctaUrl(page: string, spot: string): string {
-  const base = APP_STORE_URL || LANDING_URL;
-  const u = new URL(base);
+  const u = new URL(APP_STORE_URL || LANDING_URL);
+  if (APP_STORE_URL) {
+    // App Store Connect campaign tag (shows up under App Analytics > Sources).
+    u.searchParams.set('ct', `calc-${page}-${spot}`.slice(0, 40));
+    return u.toString();
+  }
   u.searchParams.set('utm_source', 'golf-calculators');
   u.searchParams.set('utm_medium', 'web');
   u.searchParams.set('utm_campaign', page);
